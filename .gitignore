@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.client_secret_948868496451-b4o8mr5s262akul30lsso17ns7pg20rb.apps.googleusercontent.com.json
+runtime_artifacts/
+.venv/
+.pytest_cache/
+__pycache__/
+.vscode/
+Credencials/
+adk-samples/

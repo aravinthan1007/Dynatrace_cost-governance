@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clarity</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="shell">
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow">Dynatrace Track • Gemini + ADK</p>
+          <h1>Clarity</h1>
+          <p class="lede">
+            The observability value agent that forecasts spend before onboarding
+            and proves value after the telemetry is live.
+          </p>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-chip">
+            <span>Modes</span>
+            <strong>Estimate + Optimize</strong>
+          </div>
+          <div class="metric-chip">
+            <span>Partner power</span>
+            <strong>Dynatrace MCP</strong>
+          </div>
+          <div class="metric-chip">
+            <span>Actions</span>
+            <strong>Slack + GitHub</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel form-panel">
+          <div class="panel-head">
+            <p class="eyebrow">Mode A</p>
+            <h2>Estimate</h2>
+          </div>
+          <form id="estimate-form">
+            <label>
+              <span>Application name</span>
+              <input name="app_name" value="WealthPulse API" required />
+            </label>
+            <div class="two-up">
+              <label>
+                <span>Hosts</span>
+                <input name="host_count" type="number" value="12" min="1" />
+              </label>
+              <label>
+                <span>Avg RPS</span>
+                <input
+                  name="avg_requests_per_second"
+                  type="number"
+                  value="180"
+                  min="0"
+                  step="0.1"
+                />
+              </label>
+            </div>
+            <div class="two-up">
+              <label>
+                <span>Logs per request</span>
+                <input
+                  name="logs_per_request"
+                  type="number"
+                  value="3"
+                  min="0"
+                  step="0.1"
+                />
+              </label>
+              <label>
+                <span>Trace spans per request</span>
+                <input
+                  name="trace_spans_per_request"
+                  type="number"
+                  value="14"
+                  min="0"
+                  step="0.1"
+                />
+              </label>
+            </div>
+            <div class="two-up">
+              <label>
+                <span>Metrics / host / minute</span>
+                <input
+                  name="metrics_per_host_per_minute"
+                  type="number"
+                  value="220"
+                  min="0"
+                />
+              </label>
+              <label>
+                <span>Retention days</span>
+                <input name="retention_days" type="number" value="30" min="1" />
+              </label>
+            </div>
+            <div class="two-up">
+              <label>
+                <span>Monthly analyst queries</span>
+                <input
+                  name="monthly_analyst_queries"
+                  type="number"
+                  value="2400"
+                  min="0"
+                />
+              </label>
+              <label>
+                <span>Auto-refreshes / hour</span>
+                <input
+                  name="dashboard_auto_refreshes_per_hour"
+                  type="number"
+                  value="12"
+                  min="0"
+                  max="60"
+                />
+              </label>
+            </div>
+            <label>
+              <span>Notes</span>
+              <textarea
+                name="notes"
+                rows="3"
+                placeholder="Optional architecture context for the cost contract"
+              ></textarea>
+            </label>
+            <button type="submit">Generate Cost Contract</button>
+          </form>
+        </article>
+
+        <article class="panel form-panel">
+          <div class="panel-head">
+            <p class="eyebrow">Mode B</p>
+            <h2>Optimize</h2>
+          </div>
+          <form id="optimize-form">
+            <label>
+              <span>Application name</span>
+              <input name="app_name" value="WealthPulse API" required />
+            </label>
+            <label>
+              <span>DQL override</span>
+              <textarea
+                name="dql_override"
+                rows="5"
+                placeholder="Optional custom DQL. Leave blank to let Clarity try built-in query candidates."
+              ></textarea>
+            </label>
+            <label class="check">
+              <input name="post_to_slack" type="checkbox" />
+              <span>Post the recommendation to Slack</span>
+            </label>
+            <label class="check">
+              <input name="create_github_pr" type="checkbox" />
+              <span>Open a GitHub PR with the recommendation report</span>
+            </label>
+            <label class="check">
+              <input name="use_demo_data" type="checkbox" />
+              <span>Force demo mode even if Dynatrace is connected</span>
+            </label>
+            <label>
+              <span>Notes</span>
+              <textarea
+                name="notes"
+                rows="3"
+                placeholder="Optional context: target dashboard, incident, or telemetry concern"
+              ></textarea>
+            </label>
+            <button type="submit">Analyze Observability Value</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="grid bottom-grid">
+        <article class="panel result-panel">
+          <div class="panel-head">
+            <p class="eyebrow">Agent Surface</p>
+            <h2>Ask Clarity</h2>
+          </div>
+          <form id="agent-form" class="agent-form">
+            <textarea
+              name="message"
+              rows="4"
+              placeholder="Example: Analyze Dynatrace waste for WealthPulse and prepare a Slack-ready summary."
+            ></textarea>
+            <button type="submit">Run Agent</button>
+          </form>
+          <div id="agent-result" class="result-box empty">
+            Agent output will appear here.
+          </div>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="panel-head">
+            <p class="eyebrow">Output</p>
+            <h2>Decision Log</h2>
+          </div>
+          <div id="result" class="result-box empty">
+            Run Estimate or Optimize to populate the activity feed.
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
